@@ -57,7 +57,7 @@ def answer(client, question, intent):
     return resp.text
 
 
-st.title("🧭 مصنّف نوايا الأسئلة العربية")
+st.title(" مصنّف نوايا الأسئلة العربية 🧭")
 st.caption("اكتب سؤالاً بالعربية وسيحدد النظام الغرض منه.")
 
 question = st.text_area("السؤال", height=100, placeholder="مثال: لماذا تتكون السحب؟")

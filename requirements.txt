@@ -1,0 +1,6 @@
+streamlit
+google-genai
+sentence-transformers
+scikit-learn
+numpy
+pandas

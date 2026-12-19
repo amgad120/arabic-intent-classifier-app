@@ -9,13 +9,14 @@ st.set_page_config(page_title="مصنّف نوايا الأسئلة العربي
 st.markdown("<style>.stApp{direction:rtl;} textarea{direction:rtl;text-align:right;}</style>",
             unsafe_allow_html=True)
 
-CFG = json.load(open("config.json", encoding="utf-8"))
+HERE = os.path.dirname(os.path.abspath(__file__))
+CFG = json.load(open(os.path.join(HERE, "config.json"), encoding="utf-8"))
 
 
 @st.cache_resource(show_spinner="جاري تحميل النماذج...")
 def load_resources():
-    pool = pd.read_csv("pool.csv")
-    emb = np.load("pool_emb.npy")
+    pool = pd.read_csv(os.path.join(HERE, "pool.csv"))
+    emb = np.load(os.path.join(HERE, "pool_emb.npy"))
     enc = SentenceTransformer(CFG["embed_model"])
     ret = core.Retriever(pool.QuestionText, pool.Intent, emb, CFG["alpha"])
     return enc, ret
